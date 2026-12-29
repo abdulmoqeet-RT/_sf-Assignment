@@ -1,0 +1,49 @@
+<template>
+    <lightning-card title="Customer Support Portal"
+                    icon-name="standard:service_request">
+
+        <div class="slds-p-around_medium">
+
+            <template if:true={showForm}>
+                <lightning-button
+                    label="Back to Requests"
+                    onclick={handleBack}>
+                </lightning-button>
+
+                <c-support-request-form
+                    onrequestcreated={handleRequestCreated}>
+                </c-support-request-form>
+            </template>
+
+            <template if:false={showForm}>
+
+                <template if:true={selectedRequestId}>
+                    <lightning-button
+                        label="Back to Requests"
+                        onclick={handleBack}>
+                    </lightning-button>
+
+                    <c-support-request-details
+                        request-id={selectedRequestId}
+                        onback={handleBack}>
+                    </c-support-request-details>
+                </template>
+
+                <template if:false={selectedRequestId}>
+                    <lightning-button
+                        label="Create New Request"
+                        variant="brand"
+                        onclick={handleNewRequest}>
+                    </lightning-button>
+
+                    <c-support-request-list
+                        refresh-token={refreshToken}
+                        onrequestselect={handleRequestSelect}>
+                    </c-support-request-list>
+                </template>
+
+            </template>
+
+        </div>
+    </lightning-card>
+</template>

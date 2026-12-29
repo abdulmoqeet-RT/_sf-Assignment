@@ -60,6 +60,20 @@ public with sharing class SupportRequestService {
                 'Account and Contact are required.'
             );
         }
+        // Verify that the Contact belongs to the selected Account
+        List<Contact> contacts = [
+            SELECT Id, AccountId
+            FROM Contact
+            WHERE Id = :requestRecord.Contact__c
+            AND AccountId = :requestRecord.Account__c
+            LIMIT 1
+        ];
+
+        if (contacts.isEmpty()) {
+            throw new AuraHandledException(
+                'The selected Contact does not belong to the selected Account.'
+            );
+        }
 
         // Calculate the SLA deadline
         requestRecord.SLA_Deadline__c =

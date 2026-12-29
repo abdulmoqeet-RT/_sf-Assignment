@@ -1,0 +1,86 @@
+<template>
+    <div class="slds-p-around_medium">
+
+        <lightning-input
+            label="Search Requests"
+            type="search"
+            placeholder="Search by subject or request number"
+            onchange={handleSearch}>
+        </lightning-input>
+
+        <div class="slds-grid slds-gutters slds-m-top_small">
+            <div class="slds-col">
+                <lightning-combobox
+                    label="Status"
+                    value={selectedStatus}
+                    options={statusOptions}
+                    onchange={handleStatusChange}>
+                </lightning-combobox>
+            </div>
+
+            <div class="slds-col">
+                <lightning-combobox
+                    label="Priority"
+                    value={selectedPriority}
+                    options={priorityOptions}
+                    onchange={handlePriorityChange}>
+                </lightning-combobox>
+            </div>
+        </div>
+
+        <template if:true={isLoading}>
+            <lightning-spinner
+                alternative-text="Loading requests">
+            </lightning-spinner>
+        </template>
+
+        <template if:true={error}>
+            <p class="slds-text-color_error slds-m-top_medium">
+                Unable to load support requests.
+            </p>
+        </template>
+
+        <template if:false={isLoading}>
+            <template if:true={hasRequests}>
+                <div class="slds-m-top_medium">
+                    <template for:each={filteredRequests} for:item="request">
+                        <article
+                            key={request.Id}
+                            class="slds-box slds-m-bottom_small">
+
+                            <h3 class="slds-text-heading_small">
+                                {request.Subject__c}
+                            </h3>
+
+                            <p>Request Number: {request.Request_Number__c}</p>
+                            <p>Priority: {request.Priority__c}</p>
+                            <p>Status: {request.Status__c}</p>
+
+                            <p>
+                                Created:
+                                <lightning-formatted-date-time
+                                    value={request.CreatedDate}>
+                                </lightning-formatted-date-time>
+                            </p>
+
+                            <lightning-button
+                                label="View Details"
+                                variant="brand-outline"
+                                data-id={request.Id}
+                                onclick={handleRequestSelect}>
+                            </lightning-button>
+
+                        </article>
+                    </template>
+                </div>
+            </template>
+
+            <template if:false={hasRequests}>
+                <p class="slds-m-top_medium">
+                    No support requests found.
+                </p>
+            </template>
+        </template>
+
+    </div>
+</template>

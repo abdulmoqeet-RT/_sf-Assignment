@@ -1,0 +1,71 @@
+
+<template>
+    <lightning-card title="Conversation">
+
+        <div class="slds-p-around_medium">
+
+            <!-- Loading indicator -->
+            <template if:true={isLoading}>
+                <lightning-spinner
+                    alternative-text="Loading comments">
+                </lightning-spinner>
+            </template>
+
+            <!-- Display existing comments -->
+            <template if:true={hasComments}>
+                <template for:each={comments} for:item="comment">
+
+                    <div
+                        key={comment.Id}
+                        class="slds-box slds-m-bottom_small">
+
+                        <p>{comment.Comment_Body__c}</p>
+
+                        <p class="slds-text-color_weak slds-text-body_small">
+                            <lightning-formatted-date-time
+                                value={comment.CreatedDate}>
+                            </lightning-formatted-date-time>
+                        </p>
+
+                    </div>
+
+                </template>
+            </template>
+
+            <!-- Empty state -->
+            <template if:false={hasComments}>
+                <template if:false={isLoading}>
+                    <p>No comments yet.</p>
+                </template>
+            </template>
+
+            <!-- New comment input -->
+            <div class="slds-m-top_medium">
+
+                <lightning-textarea
+                    label="Write a Comment"
+                    value={commentBody}
+                    onchange={handleCommentChange}>
+                </lightning-textarea>
+
+                <lightning-button
+                    label="Submit Comment"
+                    variant="brand"
+                    class="slds-m-top_small"
+                    onclick={handleSubmit}
+                    disabled={isSaving}>
+                </lightning-button>
+
+            </div>
+
+            <!-- Error message -->
+            <template if:true={error}>
+                <p class="slds-text-color_error slds-m-top_small">
+                    {error}
+                </p>
+            </template>
+
+        </div>
+
+    </lightning-card>
+</template>

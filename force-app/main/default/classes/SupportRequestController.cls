@@ -1,32 +1,58 @@
 
 public with sharing class SupportRequestController {
 
-    // Create a support request from the customer portal
+    // Create a support request
     @AuraEnabled
-    public static Id createRequest(
-        String subject,
-        String description,
-        String category,
-        String priority,
-        Id accountId,
-        Id contactId
-    ) {
-        Support_Request__c requestRecord = new Support_Request__c(
-            Subject__c = subject,
-            Description__c = description,
-            Category__c = category,
-            Priority__c = priority,
-            Account__c = accountId,
-            Contact__c = contactId
-        );
+public static Id createRequest(
+    String subject,
+    String description,
+    String category,
+    String priority
+) {
+    // Identify the logged-in user
+    User currentUser = [
+        SELECT ContactId
+        FROM User
+        WHERE Id = :UserInfo.getUserId()
+        LIMIT 1
+    ];
 
-        return SupportRequestService.createRequest(requestRecord);
+    if (currentUser.ContactId == null) {
+        throw new AuraHandledException(
+            'Your user is not associated with a Contact.'
+        );
     }
 
-    // Retrieve requests the current user is allowed to access
+    // Get the customer's Contact and Account
+    Contact customerContact = [
+        SELECT Id, AccountId
+        FROM Contact
+        WHERE Id = :currentUser.ContactId
+        LIMIT 1
+    ];
+
+    if (customerContact.AccountId == null) {
+        throw new AuraHandledException(
+            'Your Contact is not associated with an Account.'
+        );
+    }
+
+    // Create the request using the verified relationships
+    Support_Request__c requestRecord = new Support_Request__c(
+        Subject__c = subject,
+        Description__c = description,
+        Category__c = category,
+        Priority__c = priority,
+        Contact__c = customerContact.Id,
+        Account__c = customerContact.AccountId
+    );
+
+    return SupportRequestService.createRequest(requestRecord);
+}
+
+    // Retrieve accessible requests
     @AuraEnabled(cacheable=true)
     public static List<Support_Request__c> getRequests() {
-
         return [
             SELECT Id, Name, Request_Number__c,
                    Subject__c, Description__c,
@@ -39,10 +65,9 @@ public with sharing class SupportRequestController {
         ];
     }
 
-    // Retrieve one support request
+    // Retrieve one request
     @AuraEnabled(cacheable=true)
     public static Support_Request__c getRequestDetails(Id requestId) {
-
         if (requestId == null) {
             throw new AuraHandledException('Request ID is required.');
         }
@@ -65,5 +90,25 @@ public with sharing class SupportRequestController {
         }
 
         return requests[0];
+    }
+
+    // Retrieve comments for a request
+    @AuraEnabled(cacheable=true)
+    public static List<Request_Comment__c> getComments(Id requestId) {
+        return RequestCommentService.getComments(requestId);
+    }
+
+    // Create a comment on a request
+    @AuraEnabled
+    public static Id createComment(
+        Id requestId,
+        String commentBody,
+        String visibility
+    ) {
+        return RequestCommentService.createComment(
+            requestId,
+            commentBody,
+            visibility
+        );
     }
 }
