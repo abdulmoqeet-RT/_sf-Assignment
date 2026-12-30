@@ -1,0 +1,144 @@
+
+<template>
+    <div class="slds-p-around_medium">
+
+        <template if:true={isLoading}>
+            <lightning-spinner
+                alternative-text="Loading request">
+            </lightning-spinner>
+        </template>
+
+        <template if:true={error}>
+            <p class="slds-text-color_error">{error}</p>
+        </template>
+
+        <template if:true={request}>
+
+            <lightning-card title="Request Details">
+
+                <div class="slds-p-around_medium">
+
+                    <p><strong>Request Number:</strong>
+                        {request.Request_Number__c}</p>
+
+                    <p><strong>Subject:</strong>
+                        {request.Subject__c}</p>
+
+                    <p><strong>Description:</strong>
+                        {request.Description__c}</p>
+
+                    <p><strong>Category:</strong>
+                        {request.Category__c}</p>
+
+                    <p><strong>Priority:</strong>
+                        {request.Priority__c}</p>
+
+                    <p><strong>Status:</strong>
+                        {request.Status__c}</p>
+
+                    <p><strong>Created:</strong>
+                        <lightning-formatted-date-time
+                            value={request.CreatedDate}>
+                        </lightning-formatted-date-time>
+                    </p>
+
+                    <p><strong>SLA Deadline:</strong>
+                        <lightning-formatted-date-time
+                            value={request.SLA_Deadline__c}>
+                        </lightning-formatted-date-time>
+                    </p>
+
+                </div>
+
+            </lightning-card>
+            <c-request-comment-panel
+                request-id={requestId}
+                internal-mode>
+            </c-request-comment-panel>
+            <lightning-card title="Update Status"
+                            class="slds-m-top_medium">
+
+                <div class="slds-p-around_medium">
+
+                    <lightning-combobox
+                        label="New Status"
+                        value={selectedStatus}
+                        options={statusOptions}
+                        onchange={handleStatusChange}>
+                    </lightning-combobox>
+
+                    <lightning-button
+                        label="Update Status"
+                        variant="brand"
+                        class="slds-m-top_medium"
+                        onclick={handleStatusUpdate}
+                        disabled={isSaving}>
+                    </lightning-button>
+
+                </div>
+
+            </lightning-card>
+                            <lightning-card title="Update Priority"
+                            class="slds-m-top_medium">
+
+                <div class="slds-p-around_medium">
+
+                    <lightning-combobox
+                        label="Select Priority"
+                        value={selectedPriority}
+                        options={priorityOptions}
+                        onchange={handlePriorityChange}>
+                    </lightning-combobox>
+
+                    <lightning-button
+                        label="Update Priority"
+                        variant="brand"
+                        class="slds-m-top_medium"
+                        onclick={handlePriorityUpdate}
+                        disabled={isSavingPriority}>
+                    </lightning-button>
+
+                </div>
+
+            </lightning-card>
+            <!-- Assign Support Agent -->
+<lightning-card title="Assign Support Agent"
+                class="slds-m-top_medium">
+
+    <div class="slds-p-around_medium">
+
+        <lightning-combobox
+            label="Select Support Agent"
+            value={selectedAgentId}
+            options={agentOptions}
+            onchange={handleAgentChange}
+            placeholder="Choose an agent">
+        </lightning-combobox>
+
+        <lightning-button
+            label="Assign Request"
+            variant="brand"
+            class="slds-m-top_medium"
+            onclick={handleAssignment}
+            disabled={isAssigning}>
+        </lightning-button>
+
+    </div>
+
+</lightning-card>
+            <template if:true={successMessage}>
+                <p class="slds-text-color_success slds-m-top_medium">
+                    {successMessage}
+                </p>
+            </template>
+
+            <template if:true={error}>
+                <p class="slds-text-color_error slds-m-top_medium">
+                    {error}
+                </p>
+            </template>
+
+        </template>
+
+    </div>
+</template>

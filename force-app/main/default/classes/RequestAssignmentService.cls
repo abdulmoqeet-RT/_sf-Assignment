@@ -41,21 +41,20 @@ public with sharing class RequestAssignmentService {
         // Validate that the new owner is an active User or Queue
         Boolean validOwner = false;
 
-        if (newOwnerId.getSObjectType() == User.SObjectType) 
-        {
+if (newOwnerId.getSObjectType() == User.SObjectType) {
 
-            List<User> users = [
-                SELECT Id
-                FROM User
-                WHERE Id = :newOwnerId
-                AND IsActive = true
-                WITH USER_MODE
-                LIMIT 1
-            ];
+    List<User> users = [
+        SELECT Id, Profile.Name
+        FROM User
+        WHERE Id = :newOwnerId
+        AND IsActive = true
+        AND Profile.Name = 'Support Agent Profile'
+        WITH USER_MODE
+        LIMIT 1
+    ];
 
-            validOwner = !users.isEmpty();
-
-        }
+    validOwner = !users.isEmpty();
+}
         else if (newOwnerId.getSObjectType() == Group.SObjectType) 
         {
 
@@ -85,4 +84,24 @@ public with sharing class RequestAssignmentService {
 
         update as user requestToUpdate;
     }
+    // Retrieve active users with the Support Agent Profile
+public static List<User> getAssignableAgents() {
+
+    // Only internal users can retrieve agents
+    if (UserInfo.getUserType() != 'Standard') {
+        throw new AuraHandledException(
+            'External users cannot view available agents.'
+        );
+    }
+
+    return [
+    SELECT Id, Name
+    FROM User
+    WHERE IsActive = true
+    AND UserRole.Name = 'Support Agent'
+    AND Profile.Name = 'Support Agent Profile'
+    WITH USER_MODE
+    ORDER BY Name
+];
+}
 }

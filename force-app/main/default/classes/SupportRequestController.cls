@@ -111,4 +111,37 @@ public static Id createRequest(
             visibility
         );
     }
+
+@AuraEnabled
+public static void updateRequestStatus(
+    Id requestId,
+    String newStatus
+) {
+    SupportRequestService.updateStatus(
+        requestId,
+        newStatus
+    );
+}
+// Update request priority
+@AuraEnabled
+public static void updateRequestPriority(
+    Id requestId,
+    String newPriority
+) {
+    SupportRequestService.updatePriority(
+        requestId,
+        newPriority
+    );
+}
+// Retrieve agents available for assignment
+@AuraEnabled(cacheable=true)
+public static List<User> getAssignableAgents() {
+    return RequestAssignmentService.getAssignableAgents();
+}
+
+// Assign or reassign a support request
+@AuraEnabled
+public static void assignRequest(Id requestId, Id newOwnerId) {
+    RequestAssignmentService.assignRequest(requestId, newOwnerId);
+}
 }

@@ -1,0 +1,169 @@
+
+<template>
+
+    <div class="slds-p-around_medium">
+
+        <h1 class="slds-text-heading_large slds-m-bottom_medium">
+            Support Manager Dashboard
+        </h1>
+
+        <!-- Loading -->
+        <template if:true={isLoading}>
+            <lightning-spinner
+                alternative-text="Loading dashboard">
+            </lightning-spinner>
+        </template>
+
+        <!-- Error -->
+        <template if:true={error}>
+            <p class="slds-text-color_error">{error}</p>
+        </template>
+
+        <template if:true={dashboard}>
+
+            <!-- Dashboard Count Cards -->
+            <div class="slds-grid slds-wrap slds-gutters">
+
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 slds-p-bottom_small">
+                    <lightning-card title="Total Requests">
+                        <div class="slds-p-around_medium slds-text-heading_large">
+                            {totalCount}
+                        </div>
+                    </lightning-card>
+                </div>
+
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 slds-p-bottom_small">
+                    <lightning-card title="Assigned Requests">
+                        <div class="slds-p-around_medium slds-text-heading_large">
+                            {assignedCount}
+                        </div>
+                    </lightning-card>
+                </div>
+
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 slds-p-bottom_small">
+                    <lightning-card title="Unassigned Requests">
+                        <div class="slds-p-around_medium slds-text-heading_large">
+                            {unassignedCount}
+                        </div>
+                    </lightning-card>
+                </div>
+
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-p-bottom_small">
+                    <lightning-card title="Completed Requests">
+                        <div class="slds-p-around_medium slds-text-heading_large">
+                            {completedCount}
+                        </div>
+                    </lightning-card>
+                </div>
+
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-p-bottom_small">
+                    <lightning-card title="Overdue Requests">
+                        <div class="slds-p-around_medium slds-text-heading_large slds-text-color_error">
+                            {overdueCount}
+                        </div>
+                    </lightning-card>
+                </div>
+
+            </div>
+
+            <!-- Assigned Requests -->
+            <lightning-card title="Assigned Requests" class="slds-m-top_medium">
+                <div class="slds-p-around_medium">
+
+                    <template if:true={assignedRequests.length}>
+                        <template for:each={assignedRequests} for:item="request">
+                            <div key={request.Id} class="slds-box slds-m-bottom_small">
+                                <p><strong>{request.Request_Number__c}</strong></p>
+                                <p>{request.Subject__c}</p>
+                                <p>Status: {request.Status__c}</p>
+                                <p>Priority: {request.Priority__c}</p>
+                                <p>Owner: {request.Owner.Name}</p>
+                            </div>
+                        </template>
+                    </template>
+
+                    <template if:false={assignedRequests.length}>
+                        <p>No assigned requests.</p>
+                    </template>
+
+                </div>
+            </lightning-card>
+
+            <!-- Unassigned Requests -->
+            <lightning-card title="Unassigned Requests" class="slds-m-top_medium">
+                <div class="slds-p-around_medium">
+
+                    <template if:true={unassignedRequests.length}>
+                        <template for:each={unassignedRequests} for:item="request">
+                            <div key={request.Id} class="slds-box slds-m-bottom_small">
+                                <p><strong>{request.Request_Number__c}</strong></p>
+                                <p>{request.Subject__c}</p>
+                                <p>Status: {request.Status__c}</p>
+                                <p>Priority: {request.Priority__c}</p>
+                                <p>Owner: {request.Owner.Name}</p>
+                            </div>
+                        </template>
+                    </template>
+
+                    <template if:false={unassignedRequests.length}>
+                        <p>No unassigned requests.</p>
+                    </template>
+
+                </div>
+            </lightning-card>
+
+            <!-- Completed Requests -->
+            <lightning-card title="Completed Requests" class="slds-m-top_medium">
+                <div class="slds-p-around_medium">
+
+                    <template if:true={completedRequests.length}>
+                        <template for:each={completedRequests} for:item="request">
+                            <div key={request.Id} class="slds-box slds-m-bottom_small">
+                                <p><strong>{request.Request_Number__c}</strong></p>
+                                <p>{request.Subject__c}</p>
+                                <p>Status: {request.Status__c}</p>
+                                <p>Priority: {request.Priority__c}</p>
+                            </div>
+                        </template>
+                    </template>
+
+                    <template if:false={completedRequests.length}>
+                        <p>No completed requests.</p>
+                    </template>
+
+                </div>
+            </lightning-card>
+
+            <!-- Overdue Requests -->
+            <lightning-card title="Overdue Requests" class="slds-m-top_medium">
+                <div class="slds-p-around_medium">
+
+                    <template if:true={overdueRequests.length}>
+                        <template for:each={overdueRequests} for:item="request">
+                            <div key={request.Id} class="slds-box slds-m-bottom_small">
+                                <p><strong>{request.Request_Number__c}</strong></p>
+                                <p>{request.Subject__c}</p>
+                                <p>Status: {request.Status__c}</p>
+                                <p>Priority: {request.Priority__c}</p>
+                                <p>
+                                    SLA Deadline:
+                                    <lightning-formatted-date-time
+                                        value={request.SLA_Deadline__c}>
+                                    </lightning-formatted-date-time>
+                                </p>
+                            </div>
+                        </template>
+                    </template>
+
+                    <template if:false={overdueRequests.length}>
+                        <p>No overdue requests.</p>
+                    </template>
+
+                </div>
+            </lightning-card>
+
+        </template>
+
+    </div>
+
+</template>

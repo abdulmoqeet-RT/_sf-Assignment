@@ -21,6 +21,13 @@
 
                         <p>{comment.Comment_Body__c}</p>
 
+                        <!-- Show visibility to internal users -->
+                        <template if:true={internalMode}>
+                            <lightning-badge
+                                label={comment.Visibility__c}>
+                            </lightning-badge>
+                        </template>
+
                         <p class="slds-text-color_weak slds-text-body_small">
                             <lightning-formatted-date-time
                                 value={comment.CreatedDate}>
@@ -47,6 +54,17 @@
                     value={commentBody}
                     onchange={handleCommentChange}>
                 </lightning-textarea>
+
+                <!-- Only internal users can select visibility -->
+                <template if:true={internalMode}>
+                    <lightning-combobox
+                        label="Comment Visibility"
+                        value={visibility}
+                        options={visibilityOptions}
+                        onchange={handleVisibilityChange}
+                        class="slds-m-top_small">
+                    </lightning-combobox>
+                </template>
 
                 <lightning-button
                     label="Submit Comment"

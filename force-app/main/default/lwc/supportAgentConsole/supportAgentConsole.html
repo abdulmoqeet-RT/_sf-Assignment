@@ -1,3 +1,32 @@
+
 <template>
-    
+    <lightning-card
+        title="Support Agent Console"
+        icon-name="standard:service_request">
+
+        <div class="slds-p-around_medium">
+
+            <template if:true={selectedRequestId}>
+
+                <lightning-button
+                    label="Back to Requests"
+                    onclick={handleBack}>
+                </lightning-button>
+                <c-support-agent-request-details
+                    request-id={selectedRequestId}>
+                </c-support-agent-request-details>
+
+            </template>
+
+            <template if:false={selectedRequestId}>
+
+                <c-support-request-list
+                    onrequestselect={handleRequestSelect}>
+                </c-support-request-list>
+
+            </template>
+
+        </div>
+
+    </lightning-card>
 </template>

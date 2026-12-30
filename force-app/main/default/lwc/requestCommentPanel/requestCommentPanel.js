@@ -12,14 +12,28 @@ export default class RequestCommentPanel extends LightningElement {
 
     @api requestId;
 
+    // Determines whether this is the internal agent console
+    @api internalMode = false;
+
     comments = [];
     commentBody = '';
+
+    // Default visibility is Public
+    visibility = 'Public';
 
     isLoading = true;
     isSaving = false;
     error;
 
     wiredCommentsResult;
+
+    // Visibility dropdown options
+    get visibilityOptions() {
+        return [
+            { label: 'Public - Customer can see', value: 'Public' },
+            { label: 'Internal - Agents only', value: 'Internal' }
+        ];
+    }
 
     // Retrieve comments for the selected support request
     @wire(getComments, { requestId: '$requestId' })
@@ -30,20 +44,29 @@ export default class RequestCommentPanel extends LightningElement {
         if (result.data) {
             this.comments = result.data;
             this.error = undefined;
+
         } else if (result.error) {
-            this.error = 'Unable to load comments.';
+            this.error =
+                result.error.body?.message ||
+                'Unable to load comments.';
+
             this.comments = [];
         }
 
         this.isLoading = false;
     }
 
-    // Store the text entered by the customer
+    // Store entered comment text
     handleCommentChange(event) {
         this.commentBody = event.target.value;
     }
 
-    // Submit a new public comment
+    // Store selected visibility
+    handleVisibilityChange(event) {
+        this.visibility = event.detail.value;
+    }
+
+    // Submit comment
     async handleSubmit() {
 
         if (!this.commentBody.trim()) {
@@ -59,7 +82,9 @@ export default class RequestCommentPanel extends LightningElement {
             await createComment({
                 requestId: this.requestId,
                 commentBody: this.commentBody,
-                visibility: 'Public'
+                visibility: this.internalMode
+                    ? this.visibility
+                    : 'Public'
             });
 
             this.commentBody = '';
@@ -70,12 +95,12 @@ export default class RequestCommentPanel extends LightningElement {
         } catch (error) {
 
             this.error =
-                error.body?.message || 'Unable to submit comment.';
+                error.body?.message ||
+                'Unable to submit comment.';
 
         } finally {
 
             this.isSaving = false;
-
         }
     }
 
