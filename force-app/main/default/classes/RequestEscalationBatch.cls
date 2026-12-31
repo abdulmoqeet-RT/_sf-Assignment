@@ -31,7 +31,8 @@ public without sharing class RequestEscalationBatch
             requestsToUpdate.add(request);
         }
 
-        update requestsToUpdate;
+       Database.SaveResult[] results =
+    Database.update(requestsToUpdate, false);
     }
 
     // Runs after all batches finish
