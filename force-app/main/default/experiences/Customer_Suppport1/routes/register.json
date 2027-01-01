@@ -1,0 +1,11 @@
+{
+  "activeViewId": "3320447b-0970-4879-a874-e093ce2f91f7",
+  "appPageId": "3279dea2-6652-4da1-8825-41a1fdee39c1",
+  "configurationTags": [],
+  "devName": "Register",
+  "id": "767a107a-b25e-4b3d-b3d8-e0215f558d41",
+  "label": "Register",
+  "routeType": "self-register",
+  "type": "route",
+  "urlPrefix": "SelfRegister"
+}

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+
+    <types>
+        <members>SupportRequestController</members>
+        <members>SupportRequestService</members>
+        <members>RequestCommentService</members>
+        <members>RequestAssignmentService</members>
+        <members>RequestEscalationBatch</members>
+        <members>RequestEscalationScheduler</members>
+        <members>SupportManagerDashboardController</members>
+        <members>SupportTestDataFactory</members>
+        <members>SupportRequestControllerTest</members>
+        <members>SupportRequestServiceTest</members>
+        <members>RequestCommentServiceTest</members>
+        <members>RequestAssignmentServiceTest</members>
+        <members>RequestEscalationBatchTest</members>
+        <members>RequestEscalationSchedulerTest</members>
+        <members>SupportManagerDashboardControllerTest</members>
+        <name>ApexClass</name>
+    </types>
+
+    <types>
+        <members>Support_Request__c</members>
+        <members>Request_Comment__c</members>
+        <members>SLA_Configuration__mdt</members>
+        <name>CustomObject</name>
+    </types>
+
+    <types>
+        <members>*</members>
+        <name>CustomMetadata</name>
+    </types>
+
+    <types>
+        <members>customerSupportPortal</members>
+        <members>supportRequestList</members>
+        <members>supportRequestForm</members>
+        <members>supportRequestDetails</members>
+        <members>requestCommentPanel</members>
+        <members>supportAgentConsole</members>
+        <members>supportAgentRequestDetails</members>
+        <members>supportManagerDashboard</members>
+        <members>supportRequestTable</members>
+        <members>requestSortUtils</members>
+        <name>LightningComponentBundle</name>
+    </types>
+
+    <version>68.0</version>
+</Package>

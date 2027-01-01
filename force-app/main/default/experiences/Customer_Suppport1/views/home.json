@@ -1,0 +1,152 @@
+{
+  "appPageId": "6e5ae72c-e78d-48c3-b82d-962d66b7dd82",
+  "componentName": "siteforce:sldsTwoCol84Layout",
+  "dataProviders": [],
+  "id": "469b6d03-dfcd-4f66-a213-93e48c76f6ca",
+  "label": "Home",
+  "regions": [
+    {
+      "components": [
+        {
+          "componentAttributes": {
+            "richTextValue": "<img class='sfdcCbImage' src='/sfsites/c/img/community/cpt/cpt-home-banner.png'             style='width:100%;'/>"
+          },
+          "componentName": "forceCommunity:richTextInline",
+          "id": "e6fb7404-f676-45f5-8175-4692ea99faf9",
+          "renderPriority": "NEUTRAL",
+          "renditionMap": {},
+          "type": "component"
+        },
+        {
+          "componentAttributes": {
+            "bannerBackgroundColor": "",
+            "bannerPosition": "top",
+            "bannerSizePercent": 35,
+            "borderRadius": 20,
+            "boxShadow": true,
+            "haveBanner": false,
+            "iconBackgroundColor": "rgb(255,255,255)",
+            "iconSize": "medium",
+            "noImageColor": "rgb(116,116,116)",
+            "overlay": "rgba(0,0,0,0.01)",
+            "templateType": "default",
+            "titleColor": "",
+            "titleFontSize": "medium",
+            "titleHorizontalAlign": "center"
+          },
+          "componentName": "community_navigation:tileMenu",
+          "id": "bc6fa768-06c0-4b5a-bbf5-eac78f9aeb24",
+          "renderPriority": "NEUTRAL",
+          "renditionMap": {},
+          "type": "component"
+        }
+      ],
+      "id": "722d4b39-a966-4b91-9a5f-a24517d52e18",
+      "regionName": "header",
+      "type": "region"
+    },
+    {
+      "components": [
+        {
+          "componentAttributes": {
+            "enableInlineEdit": true,
+            "filterName": "MyOpenCases",
+            "layout": "STANDARD",
+            "pageSize": 5,
+            "scope": "Case",
+            "showActionBar": true,
+            "showChartsPanel": true,
+            "showDisplay": "showall",
+            "showFilterPanel": true,
+            "showImageIcon": true,
+            "showManualRefreshButton": true,
+            "showObjectName": true,
+            "showPinnedList": true,
+            "showSearchBar": true
+          },
+          "componentName": "forceCommunity:objectHome",
+          "id": "7c946312-bf09-48f9-8e70-36cd2410b87a",
+          "renderPriority": "NEUTRAL",
+          "renditionMap": {},
+          "type": "component"
+        }
+      ],
+      "id": "3bba30af-2da3-4552-8834-e2e0e7378390",
+      "regionName": "content",
+      "type": "region"
+    },
+    {
+      "components": [
+        {
+          "componentAttributes": {
+            "deleteButtonText": "Delete",
+            "pageSize": 10,
+            "resumeButtonAlign": "right",
+            "resumeButtonLabel": "Resume",
+            "showDeleteButton": false,
+            "showNumberInTitle": true,
+            "showOwnerName": false,
+            "showPauseReason": true,
+            "showPauseStep": true,
+            "showPauseTime": true,
+            "title": "Paused Flows"
+          },
+          "componentName": "forceCommunity:pausedInterviewCard",
+          "id": "59b8def5-79c8-4dd0-8a3a-1b1cdec2d121",
+          "renderPriority": "NEUTRAL",
+          "renditionMap": {},
+          "type": "component"
+        },
+        {
+          "componentAttributes": {
+            "richTextValue": "             <p><b style=\"font-size: 16px;\">Quick Links</b></p>             <p><br></p>             <p><a href=\"http://www.salesforce.com/\" target=\"_blank\">Link 1</a></p>             <p><br></p>             <p><a href=\"http://www.salesforce.com/\" target=\"_blank\">Link 2</a></p>             <p><br></p>             <p><a href=\"http://www.salesforce.com/\" target=\"_blank\">Link 3</a></p>             <p><br></p>             <p><a href=\"http://www.salesforce.com/\" target=\"_blank\">Link 4</a></p>         "
+          },
+          "componentName": "forceCommunity:richTextInline",
+          "id": "8d4d1e72-00d7-4879-866f-221d351cdbb5",
+          "renderPriority": "NEUTRAL",
+          "renditionMap": {},
+          "type": "component"
+        }
+      ],
+      "id": "8adb56ec-0098-4450-b223-68051390a75d",
+      "regionName": "sidebar",
+      "type": "region"
+    },
+    {
+      "components": [
+        {
+          "componentAttributes": {},
+          "componentName": "c:customerSupportPortal",
+          "id": "ecce4bc6-aea5-4d6e-bee9-8cac80c2a5e2",
+          "renderPriority": "NEUTRAL",
+          "renditionMap": {},
+          "type": "component"
+        }
+      ],
+      "id": "2b44f1de-e185-4407-9f2d-90c5849b7b1d",
+      "regionName": "footer",
+      "type": "region"
+    },
+    {
+      "components": [
+        {
+          "componentAttributes": {
+            "customHeadTags": "",
+            "description": "",
+            "title": "Home"
+          },
+          "componentName": "forceCommunity:seoAssistant",
+          "id": "d288f7ed-9ad7-44a4-a9d7-857a30b9deaa",
+          "renditionMap": {},
+          "type": "component"
+        }
+      ],
+      "id": "4b81278f-627e-4a5a-8227-c6f083441059",
+      "regionName": "sfdcHiddenRegion",
+      "type": "region"
+    }
+  ],
+  "themeLayoutType": "Inner",
+  "type": "view",
+  "viewType": "home"
+}

@@ -1,0 +1,11 @@
+{
+  "activeViewId": "31d47005-5cb3-4d40-a883-535119b6f313",
+  "appPageId": "6e5ae72c-e78d-48c3-b82d-962d66b7dd82",
+  "configurationTags": [],
+  "devName": "User_Related_List",
+  "id": "c50702b5-d2c6-427c-9f1f-ad340705c129",
+  "label": "User Related List",
+  "routeType": "relatedlist-005",
+  "type": "route",
+  "urlPrefix": "profile"
+}

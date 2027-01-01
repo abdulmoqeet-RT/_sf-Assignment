@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8" ?>
-<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
-    <description
-  >Allows custom permissions for Agentforce Agent : MyShippingAgent&apos;s agent user : myshippingagent@00dg700000v0m6j1636988958.ext.</description>
-    <hasActivationRequired>false</hasActivationRequired>
-    <label>MyShippingAgent1363999597 Permissions</label>
-    <license>Einstein Agent</license>
-</PermissionSet>

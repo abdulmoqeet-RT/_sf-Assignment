@@ -1,0 +1,44 @@
+{
+  "appPageId": "6e5ae72c-e78d-48c3-b82d-962d66b7dd82",
+  "componentName": "siteforce:sldsOneColLayout",
+  "dataProviders": [],
+  "id": "b4751a62-55e8-4bd5-8cf4-68bec9945cff",
+  "label": "User Profile",
+  "regions": [
+    {
+      "components": [
+        {
+          "componentAttributes": {
+            "id": "{!recordId}",
+            "profileTabLabel": "Profile",
+            "richTextValue": "<img alt='Banner image at the top of the page' class='sfdcCbImage' src='/sfsites/c/img/community/cpt/cpt-profile-banner.png'/>",
+            "settingsTabLabel": "Settings & Preferences",
+            "showBannerImage": true,
+            "showSettingsTab": true
+          },
+          "componentName": "forceCommunity:userProfileWithBanner",
+          "id": "85a11334-d1ee-40c9-bf4b-9adee66a600c",
+          "renderPriority": "NEUTRAL",
+          "renditionMap": {},
+          "type": "component"
+        }
+      ],
+      "id": "cace6495-0ffe-4b8a-be83-254795b6617c",
+      "regionName": "header",
+      "type": "region"
+    },
+    {
+      "id": "e1ad51ee-f35d-4710-8ed0-6491ff5e6441",
+      "regionName": "content",
+      "type": "region"
+    },
+    {
+      "id": "f0f08f2e-1320-4936-bcec-1821b9f4c0c0",
+      "regionName": "footer",
+      "type": "region"
+    }
+  ],
+  "themeLayoutType": "Inner",
+  "type": "view",
+  "viewType": "detail-005"
+}

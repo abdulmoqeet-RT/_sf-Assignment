@@ -1,0 +1,11 @@
+{
+  "activeViewId": "47851d58-26fa-4561-b3f6-379f6a2be043",
+  "appPageId": "6e5ae72c-e78d-48c3-b82d-962d66b7dd82",
+  "configurationTags": [],
+  "devName": "File_Related_List",
+  "id": "ae37d037-49e6-4593-9ab0-705bec238496",
+  "label": "File Related List",
+  "routeType": "relatedlist-069",
+  "type": "route",
+  "urlPrefix": "contentdocument"
+}
