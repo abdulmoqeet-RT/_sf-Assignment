@@ -1,16 +1,7 @@
 import { LightningElement, api, wire } from "lwc";
 import { refreshApex } from "@salesforce/apex";
 import getRequests from "@salesforce/apex/SupportRequestController.getRequests";
-
-// Text columns sort alphabetically; these fields have a meaningful order instead.
-const PRIORITY_RANK = { Critical: 1, High: 2, Medium: 3, Low: 4 };
-const STATUS_RANK = {
-  New: 1,
-  "In Progress": 2,
-  "Waiting on Customer": 3,
-  Resolved: 4,
-  Closed: 5
-};
+import { sortRequests } from "c/requestSortUtils";
 
 const COLUMNS = [
   {
@@ -162,46 +153,11 @@ export default class SupportRequestList extends LightningElement {
       return matchesSearch && matchesStatus && matchesPriority;
     });
 
-    this.filteredRequests = this.sortRequests(filtered);
-  }
-
-  // filter() returns a new array, so sorting here never touches the
-  // read-only data returned by the wire service.
-  sortRequests(rows) {
-    const field = this.sortedBy;
-    const direction = this.sortedDirection === "asc" ? 1 : -1;
-
-    return rows.sort((a, b) => {
-      const first = this.sortValue(a, field);
-      const second = this.sortValue(b, field);
-
-      // Empty values always go to the bottom, whichever way we sort.
-      if (first === null && second === null) return 0;
-      if (first === null) return 1;
-      if (second === null) return -1;
-
-      if (first < second) return -1 * direction;
-      if (first > second) return 1 * direction;
-      return 0;
-    });
-  }
-
-  sortValue(row, field) {
-    const value = row[field];
-
-    if (value === undefined || value === null || value === "") {
-      return null;
-    }
-    if (field === "Priority__c") {
-      return PRIORITY_RANK[value] ?? 99;
-    }
-    if (field === "Status__c") {
-      return STATUS_RANK[value] ?? 99;
-    }
-    if (field === "SLA_Deadline__c" || field === "CreatedDate") {
-      return new Date(value).getTime();
-    }
-    return String(value).toLowerCase();
+    this.filteredRequests = sortRequests(
+      filtered,
+      this.sortedBy,
+      this.sortedDirection
+    );
   }
 
   get statusOptions() {

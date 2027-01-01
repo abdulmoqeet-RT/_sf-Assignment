@@ -1,89 +1,73 @@
-
 <template>
-    <lightning-card title="Conversation">
+  <lightning-card title="Conversation">
+    <div class="slds-p-around_medium">
+      <!-- Loading indicator -->
+      <template if:true={isLoading}>
+        <lightning-spinner alternative-text="Loading comments">
+        </lightning-spinner>
+      </template>
 
-        <div class="slds-p-around_medium">
+      <!-- Display existing comments -->
+      <template if:true={hasComments}>
+        <template for:each={comments} for:item="comment">
+          <div key={comment.Id} class="slds-box slds-m-bottom_small">
+            <p>{comment.Comment_Body__c}</p>
 
-            <!-- Loading indicator -->
-            <template if:true={isLoading}>
-                <lightning-spinner
-                    alternative-text="Loading comments">
-                </lightning-spinner>
+            <!-- Show visibility to internal users -->
+            <template if:true={internalMode}>
+              <lightning-badge label={comment.Visibility__c}> </lightning-badge>
             </template>
 
-            <!-- Display existing comments -->
-            <template if:true={hasComments}>
-                <template for:each={comments} for:item="comment">
+            <p class="slds-text-color_weak slds-text-body_small">
+              <lightning-formatted-date-time value={comment.CreatedDate}>
+              </lightning-formatted-date-time>
+            </p>
+          </div>
+        </template>
+      </template>
 
-                    <div
-                        key={comment.Id}
-                        class="slds-box slds-m-bottom_small">
+      <!-- Empty state -->
+      <template if:false={hasComments}>
+        <template if:false={isLoading}>
+          <p>No comments yet.</p>
+        </template>
+      </template>
 
-                        <p>{comment.Comment_Body__c}</p>
+      <!-- New comment input -->
+      <div class="slds-m-top_medium">
+        <lightning-textarea
+          label="Write a Comment"
+          value={commentBody}
+          onchange={handleCommentChange}
+        >
+        </lightning-textarea>
 
-                        <!-- Show visibility to internal users -->
-                        <template if:true={internalMode}>
-                            <lightning-badge
-                                label={comment.Visibility__c}>
-                            </lightning-badge>
-                        </template>
+        <!-- Only internal users can select visibility -->
+        <template if:true={internalMode}>
+          <lightning-combobox
+            label="Comment Visibility"
+            value={visibility}
+            options={visibilityOptions}
+            onchange={handleVisibilityChange}
+            class="slds-m-top_small"
+          >
+          </lightning-combobox>
+        </template>
 
-                        <p class="slds-text-color_weak slds-text-body_small">
-                            <lightning-formatted-date-time
-                                value={comment.CreatedDate}>
-                            </lightning-formatted-date-time>
-                        </p>
+        <lightning-button
+          label="Submit Comment"
+          variant="brand"
+          class="slds-m-top_small"
+          onclick={handleSubmit}
+          disabled={isSaving}
+        >
+        </lightning-button>
+      </div>
 
-                    </div>
-
-                </template>
-            </template>
-
-            <!-- Empty state -->
-            <template if:false={hasComments}>
-                <template if:false={isLoading}>
-                    <p>No comments yet.</p>
-                </template>
-            </template>
-
-            <!-- New comment input -->
-            <div class="slds-m-top_medium">
-
-                <lightning-textarea
-                    label="Write a Comment"
-                    value={commentBody}
-                    onchange={handleCommentChange}>
-                </lightning-textarea>
-
-                <!-- Only internal users can select visibility -->
-                <template if:true={internalMode}>
-                    <lightning-combobox
-                        label="Comment Visibility"
-                        value={visibility}
-                        options={visibilityOptions}
-                        onchange={handleVisibilityChange}
-                        class="slds-m-top_small">
-                    </lightning-combobox>
-                </template>
-
-                <lightning-button
-                    label="Submit Comment"
-                    variant="brand"
-                    class="slds-m-top_small"
-                    onclick={handleSubmit}
-                    disabled={isSaving}>
-                </lightning-button>
-
-            </div>
-
-            <!-- Error message -->
-            <template if:true={error}>
-                <p class="slds-text-color_error slds-m-top_small">
-                    {error}
-                </p>
-            </template>
-
-        </div>
-
-    </lightning-card>
+      <!-- Error message -->
+      <template if:true={error}>
+        <p class="slds-text-color_error slds-m-top_small">{error}</p>
+      </template>
+    </div>
+  </lightning-card>
 </template>

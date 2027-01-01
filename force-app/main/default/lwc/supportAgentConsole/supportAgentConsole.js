@@ -1,17 +1,15 @@
-
-import { LightningElement } from 'lwc';
+import { LightningElement } from "lwc";
 
 export default class SupportAgentConsole extends LightningElement {
+  selectedRequestId = null;
 
-    selectedRequestId = null;
+  // Agent selects a request from the list
+  handleRequestSelect(event) {
+    this.selectedRequestId = event.detail.requestId;
+  }
 
-    // Agent selects a request from the list
-    handleRequestSelect(event) {
-        this.selectedRequestId = event.detail.requestId;
-    }
-
-    // Return to the request list
-    handleBack() {
-        this.selectedRequestId = null;
-    }
+  // Return to the request list
+  handleBack() {
+    this.selectedRequestId = null;
+  }
 }

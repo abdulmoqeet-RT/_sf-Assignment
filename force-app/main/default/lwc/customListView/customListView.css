@@ -1,0 +1,57 @@
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 1px solid #dddbda;
+}
+
+.list-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.search-area {
+  max-width: 420px;
+  padding: 12px 16px;
+}
+
+.selection-message {
+  padding: 8px 16px;
+  background: #f3f3f3;
+  color: #181818;
+  font-size: 13px;
+}
+
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border-top: 1px solid #dddbda;
+}
+
+.pagination div {
+  display: flex;
+  gap: 8px;
+}
+
+.empty-message,
+.error-message {
+  padding: 30px 16px;
+  text-align: center;
+  color: #706e6b;
+}
+
+.error-message {
+  color: #ba0517;
+}

@@ -1,0 +1,93 @@
+<template>
+  <lightning-card title="Contacts" icon-name="standard:contact">
+    <!-- Toolbar -->
+    <div class="toolbar">
+      <div class="list-title">
+        <lightning-icon icon-name="utility:list" size="small"> </lightning-icon>
+
+        <span>All Contacts</span>
+      </div>
+
+      <div class="toolbar-actions">
+        <lightning-button label="New" variant="brand" onclick={handleNew}>
+        </lightning-button>
+
+        <lightning-button-icon
+          icon-name="utility:refresh"
+          alternative-text="Refresh"
+          title="Refresh"
+          onclick={handleRefresh}
+        >
+        </lightning-button-icon>
+      </div>
+    </div>
+
+    <!-- Search -->
+    <div class="search-area">
+      <lightning-input
+        type="search"
+        label="Search Contacts"
+        variant="label-hidden"
+        placeholder="Search this list..."
+        value={searchKey}
+        onchange={handleSearch}
+      >
+      </lightning-input>
+    </div>
+
+    <!-- Selected records information -->
+    <template if:true={hasSelection}>
+      <div class="selection-message">{selectedCount} contact(s) selected</div>
+    </template>
+
+    <!-- Error message -->
+    <template if:true={error}>
+      <div class="error-message">
+        Unable to load Contacts. Please check your access and try again.
+      </div>
+    </template>
+
+    <!-- Contact table -->
+    <template if:true={hasContacts}>
+      <lightning-datatable
+        key-field="Id"
+        data={visibleContacts}
+        columns={columns}
+        sorted-by={sortBy}
+        sorted-direction={sortDirection}
+        onsort={handleSort}
+        onrowselection={handleRowSelection}
+        onrowaction={handleRowAction}
+      >
+      </lightning-datatable>
+
+      <!-- Pagination -->
+      <div class="pagination">
+        <span> Page {currentPage} of {totalPages} </span>
+
+        <div>
+          <lightning-button
+            label="Previous"
+            onclick={handlePrevious}
+            disabled={isFirstPage}
+          >
+          </lightning-button>
+
+          <lightning-button
+            label="Next"
+            onclick={handleNext}
+            disabled={isLastPage}
+          >
+          </lightning-button>
+        </div>
+      </div>
+    </template>
+
+    <!-- Empty state -->
+    <template if:false={hasContacts}>
+      <template if:false={error}>
+        <div class="empty-message">No Contacts found.</div>
+      </template>
+    </template>
+  </lightning-card>
+</template>

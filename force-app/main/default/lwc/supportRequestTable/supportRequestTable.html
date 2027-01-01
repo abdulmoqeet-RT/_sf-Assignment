@@ -1,0 +1,21 @@
+<template>
+  <lightning-card title={cardTitle}>
+    <div class="slds-p-horizontal_medium slds-p-bottom_medium">
+      <template lwc:if={hasRows}>
+        <lightning-datatable
+          key-field="Id"
+          data={rows}
+          columns={columns}
+          sorted-by={sortedBy}
+          sorted-direction={sortedDirection}
+          onsort={handleSort}
+          hide-checkbox-column
+        >
+        </lightning-datatable>
+      </template>
+      <template lwc:else>
+        <p>{emptyMessage}</p>
+      </template>
+    </div>
+  </lightning-card>
+</template>
